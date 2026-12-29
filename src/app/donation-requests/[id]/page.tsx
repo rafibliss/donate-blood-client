@@ -9,13 +9,14 @@ import { useAuth } from "@/lib/auth";
 
 interface DonationRequestDetail {
   _id: string;
+  requesterId?: string;
   requesterName?: string;
   requesterEmail?: string;
   recipientName: string;
   recipientDistrict: string;
   recipientUpazila: string;
   hospitalName: string;
-  fullAddress: string;
+  fullAddressLine?: string;
   bloodGroup: string;
   donationDate: string;
   donationTime: string;
@@ -193,7 +194,7 @@ function DonationRequestDetailsContent() {
                 Full Address
               </dt>
               <dd className="mt-1 text-sm font-medium text-foreground">
-                {request.fullAddress}
+                {request.fullAddressLine || "—"}
               </dd>
             </div>
             {request.requesterName && (
@@ -248,13 +249,21 @@ function DonationRequestDetailsContent() {
 
           {request.status === "pending" && (
             <div className="mt-8 border-t border-border pt-6">
-              <button
-                type="button"
-                onClick={() => setModalOpen(true)}
-                className="inline-flex h-11 items-center justify-center rounded-full bg-accent px-8 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
-              >
-                Donate
-              </button>
+              {user &&
+              ((request.requesterId && user.id === request.requesterId) ||
+                (request.requesterEmail &&
+                  user.email.toLowerCase() ===
+                    request.requesterEmail.toLowerCase())) ? (
+                <p className="text-sm text-muted">This is your own request.</p>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setModalOpen(true)}
+                  className="inline-flex h-11 items-center justify-center rounded-full bg-accent px-8 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
+                >
+                  Donate
+                </button>
+              )}
             </div>
           )}
         </div>
