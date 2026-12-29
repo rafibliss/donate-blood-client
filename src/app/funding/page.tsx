@@ -3,8 +3,6 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Pagination from "@/components/dashboard/Pagination";
-import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
 import PrivateRoute from "@/components/PrivateRoute";
 import { apiFetch } from "@/lib/api";
 
@@ -175,10 +173,8 @@ function FundingContent() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F5F5F7]">
-      <Navbar />
-
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6 lg:px-8">
+    <div className="bg-[#F5F5F7]">
+      <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight text-[#1D1D1F] sm:text-3xl">
@@ -279,9 +275,7 @@ function FundingContent() {
             </>
           )}
         </section>
-      </main>
-
-      <Footer />
+      </div>
 
       {modalOpen && (
         <div
