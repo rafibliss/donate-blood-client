@@ -115,34 +115,36 @@ export default function HomePage() {
       </section>
 
       {/* Featured Section */}
-      <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-        <div className="mb-10 text-center">
-          <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-            How BloodDrop Works
-          </h2>
-          <p className="mx-auto mt-2 max-w-lg text-sm text-muted sm:text-base">
-            A clear, fast way to donate blood or request help when every minute
-            matters.
-          </p>
-        </div>
+      <section className="w-full bg-gradient-to-r from-[#FEECEC] via-[#FDF6F6] to-[#F5F5F7]">
+        <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+          <div className="mb-10 text-center">
+            <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+              How BloodDrop Works
+            </h2>
+            <p className="mx-auto mt-2 max-w-lg text-balance text-sm text-muted sm:text-base">
+              A clear, fast way to donate blood or request help when every minute
+              matters.
+            </p>
+          </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
-          {FEATURES.map((feature) => (
-            <div
-              key={feature.title}
-              className="flex h-full flex-col rounded-2xl border border-border bg-surface p-6"
-            >
-              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
-                {feature.icon}
+          <div className="grid gap-6 md:grid-cols-3">
+            {FEATURES.map((feature) => (
+              <div
+                key={feature.title}
+                className="flex h-full flex-col rounded-2xl border border-border bg-white p-6"
+              >
+                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                  {feature.icon}
+                </div>
+                <h3 className="text-base font-semibold text-foreground">
+                  {feature.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  {feature.description}
+                </p>
               </div>
-              <h3 className="text-base font-semibold text-foreground">
-                {feature.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                {feature.description}
-              </p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
