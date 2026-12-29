@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 
@@ -70,31 +71,45 @@ export default function HomePage() {
   return (
     <div className="flex flex-col">
       {/* Hero Banner */}
-      <section className="border-b border-border bg-surface">
-        <div className="mx-auto max-w-6xl px-4 py-20 text-center sm:px-6 sm:py-28">
-          <p className="mb-4 inline-flex items-center rounded-full border border-accent/15 bg-accent-soft px-3.5 py-1 text-xs font-medium text-accent">
-            Bangladesh Blood Donation Network
-          </p>
-          <h1 className="mx-auto max-w-3xl text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-            Every drop counts. Help save a life today.
-          </h1>
-          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-            Connect directly with willing blood donors and urgent hospital
-            requests across districts and upazilas.
-          </p>
-          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-            <Link
-              href="/register"
-              className="inline-flex h-11 w-full items-center justify-center rounded-full bg-accent px-6 text-sm font-medium text-white transition-colors hover:bg-accent-hover sm:w-auto"
-            >
-              Join as a donor
-            </Link>
-            <Link
-              href="/search"
-              className="inline-flex h-11 w-full items-center justify-center rounded-full border border-border bg-surface px-6 text-sm font-medium text-foreground transition-colors hover:bg-background sm:w-auto"
-            >
-              Search Donors
-            </Link>
+      <section className="relative flex min-h-[460px] items-center overflow-hidden border-b border-border bg-surface md:min-h-[540px]">
+        <Image
+          src="/images/hero-banner.jpeg"
+          alt="Blood donors smiling together"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-right"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#FAFAFA]/95 via-[#FAFAFA]/85 to-[#FAFAFA]/55 md:from-[#FAFAFA]/95 md:via-[#FAFAFA]/70 md:to-transparent"
+        />
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 py-16 text-left sm:px-6 sm:py-20">
+          <div className="max-w-xl">
+            <p className="mb-4 inline-flex items-center rounded-full border border-accent/15 bg-accent-soft px-3.5 py-1 text-xs font-medium text-accent">
+              Bangladesh Blood Donation Network
+            </p>
+            <h1 className="text-4xl font-semibold tracking-tight text-[#1D1D1F] sm:text-5xl">
+              Every drop counts. Help save a life today.
+            </h1>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-[#6E6E73] sm:text-lg">
+              Connect directly with willing blood donors and urgent hospital
+              requests across districts and upazilas.
+            </p>
+            <div className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
+              <Link
+                href="/register"
+                className="inline-flex h-11 w-full items-center justify-center rounded-full bg-accent px-6 text-sm font-medium text-white transition-colors hover:bg-accent-hover sm:w-auto"
+              >
+                Join as a donor
+              </Link>
+              <Link
+                href="/search"
+                className="inline-flex h-11 w-full items-center justify-center rounded-full border border-border bg-surface/90 px-6 text-sm font-medium text-[#1D1D1F] transition-colors hover:bg-background sm:w-auto"
+              >
+                Search Donors
+              </Link>
+            </div>
           </div>
         </div>
       </section>
