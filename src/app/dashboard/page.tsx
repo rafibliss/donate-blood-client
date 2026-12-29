@@ -122,7 +122,11 @@ export default function DashboardHomePage() {
               </svg>
             </div>
             <p className="mt-4 text-3xl font-semibold tracking-tight text-[#1D1D1F]">
-              ${(stats?.totalFunding ?? 0).toLocaleString()}
+              $
+              {(stats?.totalFunding ?? 0).toLocaleString("en-US", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              })}
             </p>
             <p className="mt-1 text-sm text-[#6E6E73]">Total Funding</p>
           </div>
