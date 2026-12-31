@@ -8,7 +8,7 @@ import React, {
   useMemo,
   useState,
 } from "react";
-import { apiFetch, setAccessToken } from "@/lib/api";
+import { apiFetch, getAccessToken, setAccessToken } from "@/lib/api";
 
 export type UserRole = "donor" | "volunteer" | "admin";
 export type UserStatus = "active" | "blocked";
