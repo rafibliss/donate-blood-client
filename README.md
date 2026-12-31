@@ -5,6 +5,10 @@ A full-stack blood donation platform connecting donors and recipients across Ban
 - **Live Frontend:** https://blood-donation-client-steel.vercel.app
 - **Live Backend API:** https://blood-donation-server-kappa-one.vercel.app
 
+### Admin Credentials (For Evaluation)
+- **Email:** `farhana.donor@blooddrop.test`
+- **Password:** `Test1234!`
+
 ---
 
 ## Purpose
